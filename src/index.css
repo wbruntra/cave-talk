@@ -60,7 +60,7 @@ h1 {
 .btn.link { font-family: var(--body); font-size: .95rem; font-weight: 600; text-transform: none; letter-spacing: 0; background: none; box-shadow: none; color: var(--dust); padding: 8px; text-decoration: underline; text-underline-offset: 3px; }
 .btn.link:hover { color: var(--bone); background: none; }
 .btn.link:active { transform: none; }
-:is(.btn, .chip):focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+:is(.btn, .chip, .info):focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
 
 /* Idle */
 .v-idle { align-items: center; justify-content: center; text-align: center; gap: 20px; }
@@ -78,7 +78,7 @@ h1 {
 .slab.low .secs { color: var(--ember); }
 .cat { margin-left: auto; }
 
-.stage { flex: none; height: 190px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 0; overflow: hidden; }
+.stage { flex: none; height: 160px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 0; overflow: hidden; }
 .word {
   margin: 0; text-align: center; font-family: var(--display); font-weight: 400; text-transform: uppercase;
   line-height: 1.08; color: var(--bone); text-shadow: 0 3px 0 #0e0b09; width: 100%;
@@ -86,6 +86,14 @@ h1 {
 }
 .word.stamp { animation: stamp .22s ease-out; }
 @keyframes stamp { from { transform: scale(1.14) rotate(-2deg); opacity: .2; } to { transform: none; opacity: 1; } }
+
+/* Spanish translation: the button stays put, the text has room reserved so nothing jumps. */
+.translation { display: grid; justify-items: center; gap: 4px; }
+.translation p { margin: 0; min-height: 3em; text-align: center; font-size: 1.25rem; font-weight: 700; color: var(--ochre); text-wrap: balance; }
+.info { appearance: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer; border: 0; border-radius: 50%; background: transparent; color: var(--dust); }
+.info:hover { color: var(--bone); }
+.info[aria-pressed="true"] { color: var(--ochre); }
+.info svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .actions .btn { width: 100%; }
@@ -134,7 +142,7 @@ legend { padding: 0; margin-bottom: 10px; }
 
 @media (max-width: 420px) {
   .slab { padding: 16px; min-height: 380px; }
-  .stage { height: 160px; }
+  .stage { height: 130px; }
   .btn { padding: 15px 18px; font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {

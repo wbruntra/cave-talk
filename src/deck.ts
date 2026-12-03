@@ -1,4 +1,4 @@
-import { wordsFor, type Category } from "./words.ts";
+import { wordsFor, type Category, type WordText } from "./words.ts";
 
 function shuffle<T>(a: T[]): T[] {
   for (let i = a.length - 1; i > 0; i--) {
@@ -10,11 +10,11 @@ function shuffle<T>(a: T[]): T[] {
 
 /** Deals words without repeats until the chosen category runs out. */
 export function createDeck() {
-  let cards: string[] = [];
-  const seen = new Set<string>();
+  let cards: WordText[] = [];
+  const seen = new Set<WordText>();
 
   return {
-    draw(category: Category): string {
+    draw(category: Category): WordText {
       if (!cards.length) {
         let fresh = wordsFor(category).filter((w) => !seen.has(w));
         if (!fresh.length) {

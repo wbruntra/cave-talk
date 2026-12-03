@@ -6,7 +6,9 @@ const WORDS = {
   places: ["library","hospital","museum","volcano","island","playground","cemetery","lighthouse","waterfall","castle","desert","jungle","stadium","bakery","pyramid","aquarium","campground","skyscraper","rainforest","farmhouse","parking lot","theater","laundromat","airport","bathroom","basement","attic","supermarket","gas station","restaurant","swimming pool","canyon","glacier","tunnel","harbor","apartment","gym","zoo"],
   things: ["umbrella","pillow","candle","mirror","scissors","ladder","hammock","backpack","telescope","compass","balloon","trophy","lantern","blanket","envelope","thermometer","calendar","suitcase","wheelbarrow","toothbrush","sunglasses","handcuffs","treasure map","fireworks","chandelier","magnet","lightbulb","doorbell","flashlight","bandage","shopping cart","birthday cake","cactus","wallet","hairbrush","bookshelf","staircase","paintbrush","stapler","jigsaw puzzle","rocking chair","fishing rod","hourglass","boomerang","anchor","remote","bathtub","umbrella stand"],
   fun: ["pirate","vampire","zombie","wizard","mermaid","unicorn","superhero","robot","dragon","snowman","scarecrow","birthday","vacation","Halloween","Christmas","wedding","karate","trampoline","roller coaster","alien","cowboy","ninja","princess","knight","werewolf","circus","parade","picnic","campfire","sleepover","hide and seek","tug of war","fortune teller","time machine","bubble gum","haunted house","snowball fight","karaoke"],
-};
+} as const;
+
+export type WordText = (typeof WORDS)[keyof typeof WORDS][number];
 
 export type Category = "all" | keyof typeof WORDS;
 
@@ -21,7 +23,7 @@ export const CATEGORIES: [Category, string][] = [
   ["fun", "Fun"],
 ];
 
-export function wordsFor(category: Category): string[] {
+export function wordsFor(category: Category): readonly WordText[] {
   if (category !== "all") return WORDS[category];
   return [...new Set(Object.values(WORDS).flat())];
 }

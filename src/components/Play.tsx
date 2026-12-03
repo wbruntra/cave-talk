@@ -1,9 +1,11 @@
 import { useEffect } from "preact/hooks";
+import type { WordText } from "../words.ts";
 import { Tally } from "./Tally.tsx";
+import { Translation } from "./Translation.tsx";
 import { Word } from "./Word.tsx";
 
 type Props = {
-  word: string;
+  word: WordText;
   /** Changes with every word dealt. */
   turn: number;
   score: number;
@@ -43,6 +45,7 @@ export function Play({ word, turn, score, categoryLabel, secs, msLeft, onAnswer,
       <div class="stage" aria-live="polite" aria-atomic="true">
         <Word key={turn} text={word} />
       </div>
+      <Translation key={turn} word={word} />
       <div class="score" aria-label="Score">
         <span class="n">{score}</span>
         <Tally count={score} />

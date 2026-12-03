@@ -5,7 +5,7 @@ import { Over, type Answer } from "./components/Over.tsx";
 import { Play } from "./components/Play.tsx";
 import { createDeck } from "./deck.ts";
 import { useCountdown } from "./useCountdown.ts";
-import { CATEGORIES, type Category } from "./words.ts";
+import { CATEGORIES, type Category, type WordText } from "./words.ts";
 
 const TIMES: [number, string][] = [
   [30, "30 sec"],
@@ -16,13 +16,13 @@ const TIMES: [number, string][] = [
 
 type Phase = { name: "idle"; again: boolean } | { name: "play" } | { name: "over"; timeUp: boolean };
 
-type Round = { word: string; turn: number; log: Answer[] };
+type Round = { word: WordText; turn: number; log: Answer[] };
 
 export function App() {
   const [category, setCategory] = useState<Category>("all");
   const [secs, setSecs] = useState(60);
   const [phase, setPhase] = useState<Phase>({ name: "idle", again: false });
-  const [round, setRound] = useState<Round>({ word: "", turn: 0, log: [] });
+  const [round, setRound] = useState<Round>({ word: "" as WordText, turn: 0, log: [] });
   const [deck] = useState(createDeck);
 
   const playing = phase.name === "play";
